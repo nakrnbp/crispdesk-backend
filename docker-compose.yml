@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:14
+    container_name: laundry_postgres
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: laundry_db
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    container_name: laundry_app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      DATABASE_URL: postgres://user:1234@postgres:5432/laundry_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    volumes:
+      - .:/app
+  
+
+  

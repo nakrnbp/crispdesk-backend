@@ -1,0 +1,4 @@
+sqlmodel
+fastapi[standard]
+pydantic
+psycopg2-binary
